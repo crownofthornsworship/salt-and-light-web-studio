@@ -15,3 +15,8 @@
 
 /* Keep the complete racing cover and title visible on every screen. */
 .larry-cover{aspect-ratio:3/2;height:auto;padding:0;background:#15382f}.larry-cover>img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}.larry-cover .tag{top:auto;bottom:12px}.larry-cover .update-tag{display:none}
+
+/* A practical, quote-first service shelf. */
+.service-section{padding-top:55px;padding-bottom:70px;border-top:1px solid var(--line)}.service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.service-card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:8px;padding:24px;background:#fff}.service-card h3{font-size:1.5rem;margin:12px 0}.service-card p,.service-note{color:var(--muted);font-size:.95rem}.service-card ul{padding-left:19px;margin:0 0 22px;color:var(--ink);font-size:.94rem;flex:1}.service-card li{margin-bottom:7px}.service-tag{font-size:.74rem;color:#765200;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.service-card .button{font-size:.9rem;line-height:1.4;justify-content:center;text-align:center;gap:0}.service-demo{display:block;text-align:center;margin-top:12px;font-size:.85rem}.service-note{margin-top:22px;margin-bottom:0}.service-card a{overflow-wrap:anywhere}
+@media(max-width:800px){.service-grid{grid-template-columns:1fr}.service-card{padding:22px}.service-section{padding-top:42px;padding-bottom:55px}.service-card ul{flex:0}}
+@media(min-width:901px) and (max-width:1060px){.site-header nav{gap:12px}.site-header .brand{width:230px}}

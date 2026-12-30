@@ -1,1 +1,13 @@
 .verbatim-cover{position:relative;width:100%;container-type:inline-size;overflow:hidden;background:#1a1c20;color:white}.verbatim-cover img{width:100%;height:auto;display:block}.verbatim-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,9,15,.77),rgba(5,9,15,.38) 56%,transparent 88%);pointer-events:none}.verbatim-copy{position:absolute;z-index:1;left:5%;top:8%;bottom:8%;display:flex;flex-direction:column;justify-content:space-between;max-width:74%;text-shadow:0 1px 5px #0008}.verbatim-copy span{font:800 clamp(.6rem,2.2cqw,1rem) system-ui;letter-spacing:.1em}.verbatim-copy strong{font:900 clamp(1rem,6.1cqw,3rem)/.95 system-ui;letter-spacing:-.055em}
+
+/* Portfolio categories keep educational apps, tools and entertainment distinct. */
+.project-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.project-nav a{display:inline-flex;align-items:center;min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--navy);font-size:.9rem;font-weight:750;text-decoration:none}
+.project-nav a:hover,.project-nav a:focus-visible{border-color:var(--navy);background:#e9eff3}
+.work-category{scroll-margin-top:18px;padding-top:28px;margin-top:35px;border-top:1px solid var(--line)}
+.work-category:first-of-type{margin-top:0}
+.category-head{margin-bottom:18px}.category-head h3{font-size:clamp(1.65rem,3vw,2.2rem);margin:0 0 7px;color:var(--navy)}.category-head p{font-size:.95rem;color:var(--muted);margin:0}
+.lingo-cover,.auto-demo-cover{min-height:235px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px;text-align:center;background:radial-gradient(ellipse at 62% 30%,#42865a,#21573e 72%);color:#fff9e4}
+.lingo-cover small,.auto-demo-cover small{font-size:.7rem;font-weight:800;letter-spacing:.12em}.lingo-cover strong,.auto-demo-cover strong{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;letter-spacing:-.04em}.lingo-cover span,.auto-demo-cover span{font-size:.87rem}
+.auto-demo-cover{background:linear-gradient(140deg,#213a42,#14252d);color:#f8f4e8}.auto-demo-cover small{color:#f3b53b}.lingo-cover small{color:#d8f3aa}
+@media(max-width:650px){.project-nav{gap:7px}.project-nav a{font-size:.82rem;padding:8px 11px}.work-category{margin-top:30px;padding-top:22px}.lingo-cover,.auto-demo-cover{min-height:220px}}

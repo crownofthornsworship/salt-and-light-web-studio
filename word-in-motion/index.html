@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Word in Motion | Watch the Word. Free.</title><meta name="description" content="Free narrated Bible stories with original cinematic motion illustrations, synchronized Scripture captions and family-friendly visuals.">
+<meta name="theme-color" content="#0b171e"><meta property="og:title" content="Word in Motion | Watch the Word. Free."><meta property="og:description" content="Original motion-illustrated Bible stories, real narration, and Scripture captions. Free for everyone.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://crownofthornsworship.github.io/salt-and-light-web-studio/word-in-motion/"><meta property="og:image" content="https://crownofthornsworship.github.io/salt-and-light-web-studio/word-in-motion/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Word in Motion | Watch the Word. Free."><meta name="twitter:description" content="Original motion-illustrated Bible stories, real narration, and Scripture captions."><meta name="twitter:image" content="https://crownofthornsworship.github.io/salt-and-light-web-studio/word-in-motion/og.jpg">
+<link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="stylesheet" href="style.css?v=1"><script defer src="episodes.js?v=1"></script><script defer src="app.js?v=1"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="#" id="homeLink"><img src="icon.svg" width="44" height="44" alt=""><span><b>WORD<span class="gold"> IN MOTION</span></b><small>See the story. Hear the Word.</small></span></a><a class="chip free" href="#about">FREE · NO ACCOUNT</a></header>
+<main class="page">
+<section id="catalog">
+<div class="hero" id="hero"><div class="hero-visual"></div><div class="hero-content">
+<span class="overline"><span class="dot"></span> SCRIPTURE BROUGHT TO LIFE</span>
+<h1>See the story.<br><em>Hear the Word.</em></h1><p>Discover timeless truth through cinematic Bible illustrations and word-for-word narration. Made for children, families and adults. Always free.</p>
+<div class="actions"><button class="primary" id="watchFeatured">▶ Watch Jesus Calm the Storm</button><a class="secondary" href="#library">Explore episodes ↓</a></div>
+<div class="hero-meta"><span>🎬 Motion illustrations</span><span>🎧 Human narration</span><span>CC Scripture captions</span></div>
+</div></div>
+<div id="continueBox" class="continue-box" hidden><div><span class="overline">PICK UP WHERE YOU LEFT OFF</span><h3 id="continueTitle"></h3><small id="continueTime"></small></div><button class="primary" id="continueBtn">▶ Resume</button></div>
+<div class="section-title" id="library"><div><span class="overline">THE STARTER COLLECTION</span><h2>Stories for every heart.</h2><p>Three fully narrated Scripture passages to begin the journey. More episodes planned.</p></div><span class="chip">BSB · PUBLIC DOMAIN</span></div>
+<nav class="filters" aria-label="Episode filters"><button data-filter="all" aria-pressed="true">All episodes</button><button data-filter="new" aria-pressed="false">New Testament</button><button data-filter="old" aria-pressed="false">Old Testament</button><button data-filter="continue" aria-pressed="false">Continue watching</button></nav>
+<div id="cards" class="cards"></div>
+<section class="mission" id="about"><div><span class="overline">GOD'S WORD FOR EVERYONE</span><h2>Freely available. Faithfully told.</h2><p>Every episode reads the actual passage, without invented dialogue. The visuals are original illustrations animated through camera motion, scene transitions and gentle environmental effects. They represent the events artistically, not a historical recording.</p></div><div class="mission-card"><h3>Family-friendly by design</h3><p>Our illustrations avoid graphic violence and explicit imagery. Content notes help parents choose appropriate stories. Biblical passages aren't rewritten or passed off as a different translation.</p><h3>About the translation</h3><p>This pilot uses the <a href="https://berean.bible/terms.htm" target="_blank" rel="noopener noreferrer">public-domain Berean Standard Bible (BSB)</a> and its <a href="https://bereanbible.com/audio/" target="_blank" rel="noopener noreferrer">public-domain narration by Bob Souer</a>. We are seeking permission to offer ERV narration in the future. Each episode links to ERV reading separately.</p></div></section>
+</section>
+<section id="watch" hidden aria-labelledby="episodeTitle">
+<div class="crumb"><button class="text-button" id="backBtn">← All episodes</button><span class="chip">FAMILY-FRIENDLY VISUALS · BSB</span></div>
+<div id="player" class="player">
+<div class="stage" id="stage" aria-label="Motion illustrated scene">
+<img id="shotA" class="shot active" alt=""><img id="shotB" class="shot" alt="">
+<canvas id="effects" aria-hidden="true"></canvas><div class="vignette"></div><div class="scene-label"><span class="dot"></span> <span id="sceneName"></span></div>
+<button id="centerPlay" class="center-play" aria-label="Play episode">▶</button>
+</div>
+<div id="caption" class="caption" role="region" aria-label="Current Scripture caption"><small id="verseRef"></small><p id="verseText"></p></div>
+<div class="controls">
+<input id="timeline" type="range" min="0" max="100" value="0" step=".05" aria-label="Seek playback">
+<div class="control-row"><div class="control-group"><button id="rewind" aria-label="Back 10 seconds">↶ 10</button><button class="play-control" id="playBtn" aria-label="Play"><span>▶</span></button><button id="forward" aria-label="Forward 10 seconds">10 ↷</button><span id="timeLabel">0:00 / 0:00</span></div>
+<div class="control-group options"><button id="ccBtn" aria-label="Toggle captions" aria-pressed="true">CC</button><button id="speedBtn" aria-label="Change playback speed">1×</button><button id="fullBtn" aria-label="Fullscreen">⛶</button></div></div>
+<p id="audioError" class="audio-error" hidden role="alert">Audio couldn't start. Tap play to retry, or read the Scripture below.</p></div>
+<audio id="narration" preload="metadata"></audio>
+</div>
+<div class="title-row"><div><span class="overline" id="episodeSection"></span><h1 id="episodeTitle"></h1><div class="subtitle"><span id="episodeRef"></span><span>BSB · Bob Souer</span><span id="episodeRating"></span></div></div><button class="secondary" id="shareBtn">↗ Copy episode link</button></div>
+<p id="episodeDescription" class="episode-desc"></p>
+<div class="watch-actions"><a id="readErv" class="secondary" target="_blank" rel="noopener noreferrer">Read this passage in ERV ↗</a><button class="secondary" id="restartBtn">↻ Start over</button><button class="secondary" id="motionBtn" aria-pressed="false">Reduce motion</button></div>
+<div id="finished" class="finished" hidden><div><span class="overline">PASSAGE COMPLETE</span><h3>Keep walking in the Word.</h3></div><button id="nextBtn" class="primary">Watch next →</button></div>
+<div class="section-title transcript-title"><div><span class="overline">READ ALONG</span><h2>The Scripture</h2><p>Tap any verse to jump directly to it.</p></div><span class="chip">BSB</span></div>
+<div id="transcript" class="transcript"></div>
+</section>
+</main>
+<footer><div><b>WORD IN MOTION</b><p>A free Scripture project by Salt &amp; Light Services. No ads, accounts, or paywalls. Playback progress stays on your device.</p><a href="../#educational-apps">More educational apps ↗</a> <span>·</span> <a href="https://venmo.com/u/MTA-7777" rel="noopener noreferrer" target="_blank">⚡ Buy Mike a C4 · @MTA-7777 (optional)</a></div><span>Scripture and narration: BSB (CC0) · Illustrations: original.</span></footer>
+<div role="status" id="toast" aria-live="polite"></div>
+</body></html>

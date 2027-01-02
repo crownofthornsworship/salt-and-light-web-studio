@@ -16,6 +16,10 @@ const rates=[.75,1,1.25,1.5,2];
 if(!rates.includes(state.rate))state.rate=1;
 let current=null,filter="all",sceneIndex=-1,verseIndex=-1,activeShot=$("shotA"),pendingSeek=null,loadSerial=0,raf=0,lastSaved=0,toastTimer=0;
 const canvas=$("effects"),ctx=canvas.getContext("2d");
+let film=null,filmId=null,filmRequested=true,filmFailed=false,lastFilmTime=-1;
+function showVisualMode(){const enabled=!!(current?.animation&&film&&filmRequested&&!filmFailed);$("stage").classList.toggle("is-animated",enabled);$("filmCanvas").hidden=!enabled;$("animationBadge").hidden=!enabled&&!(current?.animation&&filmFailed);$("animationBadge").textContent=enabled?"3D ANIMATION":"ILLUSTRATION FALLBACK";$("styleBtn").hidden=!current?.animation||filmFailed;$("styleBtn").textContent=enabled?"Switch to illustrations":"Watch 3D animation";$("styleBtn").setAttribute("aria-pressed",String(enabled));$("episodeStyle").textContent=enabled?"3D animated episode":current?.animation&&filmFailed?"Illustration mode · 3D unavailable":"Motion illustration";$("stage").setAttribute("aria-label",enabled?"Animated Bible scene":"Motion illustrated scene");return enabled}
+function prepareFilm(){filmRequested=true;lastFilmTime=-1;if(current?.animation!==filmId){if(film)try{film.dispose()}catch{}film=null;filmId=current?.animation||null;filmFailed=false;}if(filmId&&!film&&!filmFailed){try{film=window.StormFilm.create($("filmCanvas"),filmId);}catch(err){filmFailed=true;console.warn("3D unavailable; using illustrations.",err?.message);}}showVisualMode();}
+$("filmCanvas").addEventListener("webglcontextlost",e=>{e.preventDefault();filmFailed=true;showVisualMode();if(current){paintMotion(pendingSeek??audio.currentTime,true);notify("3D is unavailable on this device. Illustrations remain available.")}});
 function notify(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2300)}
 function validPos(e){let p=Number(state.positions[e.id]);return Number.isFinite(p)&&p>1&&p<e.duration-1?p:0}
 function showCards(){
@@ -24,21 +28,21 @@ function showCards(){
  if(!list.length){const msg=document.createElement("p");msg.className="empty";msg.textContent="No unfinished episodes yet. Choose All episodes to start exploring.";$("cards").append(msg);}
  for(const e of list){
   const b=document.createElement("button");b.className="card";b.dataset.episode=e.id;b.type="button";
-  const pos=validPos(e),completed=!!state.completed[e.id],cover=e.scenes[e.id==="storm"?2:e.id==="sheep"?3:3].image;
-  b.innerHTML='<div class="card-art"><img alt="" loading="lazy"><span class="play-mini" aria-hidden="true">▶</span><span class="length"></span></div><div class="card-text"><small></small><h3></h3><p></p><p class="content-note"></p><div class="card-progress" hidden><i></i></div><div class="continued"></div></div>';
-  b.querySelector("img").src=cover;b.querySelector(".length").textContent=format(e.duration);b.querySelector("small").textContent=e.section;b.querySelector("h3").textContent=e.title;b.querySelector(".card-text p").textContent=e.ref;b.querySelector(".content-note").textContent=e.rating;
+  const pos=validPos(e),completed=!!state.completed[e.id],cover=e.cover||e.scenes[Math.min(e.id==="storm"?2:3,e.scenes.length-1)]?.image||"og.jpg";
+  b.innerHTML='<div class="card-art"><img alt="" loading="lazy"><span class="play-mini" aria-hidden="true">▶</span><span class="length"></span></div><div class="card-text"><small></small><h3></h3><p></p><p class="content-note"></p><p class="card-format"></p><div class="card-progress" hidden><i></i></div><div class="continued"></div></div>';
+  b.querySelector("img").src=cover;b.querySelector(".length").textContent=format(e.duration);b.querySelector("small").textContent=e.section;b.querySelector("h3").textContent=e.title;b.querySelector(".card-text p").textContent=e.ref;b.querySelector(".content-note").textContent=e.rating;b.querySelector(".card-format").textContent=e.animation?"3D ANIMATED ADVENTURE":"MOTION ILLUSTRATION";
   if(pos){b.querySelector(".card-progress").hidden=false;b.querySelector("i").style.width=100*pos/e.duration+"%";b.querySelector(".continued").textContent="Continue at "+format(pos)}
   else if(completed)b.querySelector(".continued").textContent="✓ Watched · Replay any time";
   b.setAttribute("aria-label",(pos?"Continue ":"Watch ")+e.title+", "+e.ref);b.addEventListener("click",()=>openEpisode(e.id,true,true));$("cards").append(b);
  }
  const e=get(state.last);$("continueBox").hidden=!e||!validPos(e);if(e&&validPos(e)){$("continueTitle").textContent=e.title;$("continueTime").textContent=format(validPos(e))+" of "+format(e.duration)}
 }
-function showCatalog(updateUrl=true){if(current){savePos();audio.pause();audio.removeAttribute("src");audio.load();current=null;}loadSerial++;pendingSeek=null;cancelAnimationFrame(raf);$("watch").hidden=true;$("catalog").hidden=false;showCards();if(updateUrl){const u=new URL(location.href);u.searchParams.delete("episode");u.hash="";history.pushState(null,"",u)}window.scrollTo(0,0);}
+function showCatalog(updateUrl=true){if(current){savePos();audio.pause();audio.removeAttribute("src");audio.load();current=null;showVisualMode();}loadSerial++;pendingSeek=null;cancelAnimationFrame(raf);$("watch").hidden=true;$("catalog").hidden=false;showCards();if(updateUrl){const u=new URL(location.href);u.searchParams.delete("episode");u.hash="";history.pushState(null,"",u)}window.scrollTo(0,0);}
 function openEpisode(id,autoplay=false,updateUrl=false){
  const e=get(id);if(!e)return;
  if(current){savePos();audio.pause()}
  current=e;loadSerial++;sceneIndex=-1;verseIndex=-1;pendingSeek=validPos(e);lastSaved=0;
- $("catalog").hidden=true;$("watch").hidden=false;$("finished").hidden=true;$("audioError").hidden=true;
+ $("catalog").hidden=true;$("watch").hidden=false;$("finished").hidden=true;prepareFilm();$("audioError").hidden=true;
  $("episodeTitle").textContent=e.title;$("episodeSection").textContent=e.section;$("episodeRef").textContent=e.ref;$("episodeRating").textContent=e.rating;$("episodeDescription").textContent=e.description;$("readErv").href=e.readERV;
  $("transcript").replaceChildren();for(const cue of e.verses){const b=document.createElement("button");b.type="button";b.className="verse";b.dataset.verse=cue.verse;const n=document.createElement("b"),t=document.createElement("span");n.textContent=cue.verse;t.textContent=cue.text;b.append(n,t);b.addEventListener("click",()=>seek(cue.start));$("transcript").append(b)}
  for(const shot of e.scenes){const im=new Image();im.src=shot.image}
@@ -69,10 +73,12 @@ function render(t,hard=false){
  if(si!==sceneIndex){const s=e.scenes[si];let newShot=sceneIndex<0?activeShot:(activeShot===$("shotA")?$("shotB"):$("shotA"));newShot.src=s.image;newShot.alt=s.label;newShot.style.transition=hard||isReduced()?"none":"";if(newShot!==activeShot)activeShot.classList.remove("active");newShot.classList.add("active");activeShot=newShot;sceneIndex=si;$("sceneName").textContent=s.label;}
  if(idx!==verseIndex){const cue=e.verses[idx];$("verseRef").textContent=e.book+" "+e.chapter+":"+cue.verse+" · BSB";$("verseText").textContent=cue.text;$("transcript").querySelector(".current")?.classList.remove("current");$("transcript").querySelector('[data-verse="'+cue.verse+'"]')?.classList.add("current");verseIndex=idx;}
  $("timeline").value=Math.min(t,e.duration);$("timeLabel").textContent=format(t)+" / "+format(Number.isFinite(audio.duration)?audio.duration:e.duration);
- paintMotion(t);
+ paintMotion(t,hard);
 }
-function paintMotion(t){
- if(!current||sceneIndex<0)return;const scene=current.scenes[sceneIndex];const duration=(current.scenes[sceneIndex+1]?.start??current.duration)-scene.start;
+function paintMotion(t,hard=false){
+ if(!current||sceneIndex<0)return;
+ if(current.animation&&film&&filmRequested&&!filmFailed){try{if(hard||Math.abs(t-lastFilmTime)>.022){lastFilmTime=t;film.draw(t,isReduced());}return;}catch{filmFailed=true;showVisualMode();notify("3D playback unavailable; switched to illustrations.");}}
+const scene=current.scenes[sceneIndex];const duration=(current.scenes[sceneIndex+1]?.start??current.duration)-scene.start;
  const progress=Math.max(0,Math.min(1,(t-scene.start)/Math.max(1,duration)));const r=isReduced();
  let fx=scene.fx;let scale=1.02+(r?0:.075*progress),dx=r?0:Math.sin(progress*Math.PI)*1.1,dy=r?0:Math.cos(progress*Math.PI)*.65,angle=r?0:fx==="storm"?Math.sin(t*1.55)*1.25:fx==="calm"?Math.sin(t*.4)*.22:0;
  activeShot.style.transform=`scale(${scale.toFixed(4)}) translate(${dx.toFixed(3)}%,${dy.toFixed(3)}%) rotate(${angle.toFixed(3)}deg)`;
@@ -107,6 +113,8 @@ $("rewind").onclick=()=>seek((pendingSeek??audio.currentTime)-10);$("forward").o
 $("ccBtn").onclick=()=>{state.captions=!state.captions;store();syncBtns()};
 $("speedBtn").onclick=()=>{state.rate=rates[(rates.indexOf(state.rate)+1)%rates.length];audio.playbackRate=state.rate;store();syncBtns()};
 $("restartBtn").onclick=()=>{seek(0);play()};
+$("styleBtn").onclick=()=>{filmRequested=!filmRequested;lastFilmTime=-1;showVisualMode();render(pendingSeek??audio.currentTime,true);};
+window.addEventListener("resize",()=>{if(current)render(pendingSeek??audio.currentTime,true)});
 $("motionBtn").onclick=()=>{state.reduced=!isReduced();store();syncBtns();render(pendingSeek??audio.currentTime,true)};
 $("fullBtn").onclick=async()=>{const p=$("player");if(document.fullscreenElement){await document.exitFullscreen();return}if(p.classList.contains("expanded")){p.classList.remove("expanded");return}try{if(p.requestFullscreen){await p.requestFullscreen();return}}catch{}p.classList.add("expanded")};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("player").classList.remove("expanded")});

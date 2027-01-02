@@ -1,6 +1,8 @@
 window.EPISODES = [
   {
     "id": "storm",
+    "animation": "storm-3d",
+    "cover": "art/storm-3d.webp",
     "title": "Jesus Calms the Storm",
     "ref": "Mark 4:35–41",
     "section": "New Testament · Miracles",
@@ -90,6 +92,8 @@ window.EPISODES = [
   },
   {
     "id": "sheep",
+    "animation": "sheep-3d",
+    "cover": "art/sheep-3d.webp",
     "title": "The Lost Sheep",
     "ref": "Luke 15:1–7",
     "section": "New Testament · Parables",
@@ -179,6 +183,8 @@ window.EPISODES = [
   },
   {
     "id": "creation",
+    "animation": "creation-3d",
+    "cover": "art/creation-3d.webp",
     "title": "In the Beginning",
     "ref": "Genesis 1:1–13",
     "section": "Old Testament · Creation",
